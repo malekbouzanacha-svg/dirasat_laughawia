@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خطة الإنقاذ الإنجازية | 7 أيام قبل الامتحان</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tajawal & Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* إعدادات الخطوط العامة */
+        body {
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            overflow-x: hidden;
+            color: #334155;
+            background-color: #fdfbf7;
+        }
+
+        /* خلفية متحركة بألوان باستيل ناعمة */
+        .bg-animated-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: linear-gradient(125deg, #fdfbf7 0%, #f5eef8 35%, #edf6f9 65%, #fef2f2 100%);
+            overflow: hidden;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.65;
+            animation: floatOrb 22s infinite ease-in-out alternate;
+        }
+
+        .orb-1 {
+            width: 45vw;
+            height: 45vw;
+            max-width: 550px;
+            max-height: 550px;
+            background: #e8dff5; /* لافندر ناعم */
+            top: -10%;
+            right: -5%;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 40vw;
+            height: 40vw;
+            max-width: 500px;
+            max-height: 500px;
+            background: #fce1e4; /* وردي باهت */
+            bottom: -10%;
+            left: -5%;
+            animation-delay: -5s;
+            animation-duration: 26s;
+        }
+
+        .orb-3 {
+            width: 35vw;
+            height: 35vw;
+            max-width: 420px;
+            max-height: 420px;
+            background: #daeaf6; /* أزرق باستيل */
+            top: 35%;
+            left: 25%;
+            animation-delay: -9s;
+            animation-duration: 20s;
+        }
+
+        .orb-4 {
+            width: 32vw;
+            height: 32vw;
+            max-width: 380px;
+            max-height: 380px;
+            background: #ddedea; /* أخضر مريمي ناعم */
+            bottom: 15%;
+            right: 20%;
+            animation-delay: -12s;
+            animation-duration: 24s;
+        }
+
+        .orb-5 {
+            width: 28vw;
+            height: 28vw;
+            max-width: 320px;
+            max-height: 320px;
+            background: #ffebd2; /* خوخي فاتح */
+            top: 15%;
+            left: 5%;
+            animation-delay: -3s;
+            animation-duration: 18s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -40px) scale(1.08); }
+            66% { transform: translate(-25px, 35px) scale(0.95); }
+            100% { transform: translate(20px, 20px) scale(1.05); }
+        }
+
+        /* تأثير الزجاج المصنفر Glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 10px 30px -10px rgba(100, 116, 139, 0.12);
+        }
+
+        .glass-subtle {
+            background: rgba(255, 255, 255, 0.52);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* تنسيق مربعات الاختيار */
+        .custom-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.9);
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+        .custom-checkbox:checked {
+            background: #8b5cf6;
+            border-color: #8b5cf6;
+        }
+        .custom-checkbox.sum-check:checked {
+            background: #10b981;
+            border-color: #10b981;
+        }
+        .custom-checkbox.mem-check:checked {
+            background: #ec4899;
+            border-color: #ec4899;
+        }
+        .custom-checkbox:checked::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 5px;
+            width: 6px;
+            height: 11px;
+            border: solid white;
+            border-width: 0 2.5px 2.5px 0;
+            transform: rotate(45deg);
+        }
+
+        /* أنيميشن للتبويبات */
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased pb-16">
+
+    <!-- الخلفية المتحركة -->
+    <div class="bg-animated-canvas">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+        <div class="orb orb-5"></div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 space-y-6">
+
+        <!-- الترويسة العلوية -->
+        <header class="glass-card rounded-3xl p-5 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-2">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100/80 text-purple-700 text-xs sm:text-sm font-bold border border-purple-200">
+                    <span>✨</span> سنة ثانية ليسانس — دراسات لغوية
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-800 leading-tight">
+                    خطة الإنقاذ الإنجازية <span class="text-transparent bg-clip-text bg-gradient-to-l from-purple-600 to-pink-500">(7 أيام قبل الامتحان)</span>
+                </h1>
+                <p class="text-slate-600 text-sm sm:text-base max-w-2xl">
+                    كل يوم خطوة صغيرة نحو النجاح. ركّزي على تلخيص المقاييس الـ 4 المتبقية أولاً، وحفظ جميع المقاييس الـ 7 (77 درساً) بذكاء وهدوء.
+                </p>
+            </div>
+
+            <!-- مؤقت بومودورو المدمج -->
+            <div class="glass-subtle rounded-2xl p-4 flex flex-col items-center justify-center min-w-[260px] border border-white/90 shadow-sm">
+                <div class="flex items-center justify-between w-full mb-2">
+                    <span class="text-xs font-bold text-slate-600 flex items-center gap-1">
+                        <span>⏱️</span> مؤقت التركيز (بومودورو)
+                    </span>
+                    <div class="flex gap-1">
+                        <button onclick="setTimerMode(25)" id="btn-25" class="px-2 py-0.5 text-[11px] font-bold rounded-md bg-purple-600 text-white transition">25/5</button>
+                        <button onclick="setTimerMode(50)" id="btn-50" class="px-2 py-0.5 text-[11px] font-bold rounded-md bg-white/80 text-slate-600 hover:bg-purple-100 transition">50/10</button>
+                    </div>
+                </div>
+                <div id="timer-display" class="text-3xl font-extrabold text-slate-800 tracking-wider font-mono my-1">25:00</div>
+                <div class="flex items-center gap-2 mt-2 w-full">
+                    <button onclick="toggleTimer()" id="timer-toggle-btn" class="flex-1 py-1.5 rounded-xl bg-gradient-to-l from-purple-600 to-pink-500 text-white text-sm font-bold shadow-sm hover:opacity-95 transition">ابدأ الجلسة</button>
+                    <button onclick="resetTimer()" class="px-3 py-1.5 rounded-xl bg-white text-slate-600 text-sm font-bold border border-slate-200 hover:bg-slate-50 transition" title="إعادة ضبط">↺</button>
+                </div>
+                <p id="timer-status" class="text-[11px] text-slate-500 mt-1.5 font-medium">جاهزة للتركيز العميق 🌸</p>
+            </div>
+        </header>
+
+        <!-- لوحة التقدم الكلي + الأوسمة -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <!-- بطاقة التقدم العام -->
+            <div class="glass-card rounded-3xl p-5 lg:col-span-2 flex flex-col justify-between space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-slate-800">نسبة الإنجاز الكلية</h2>
+                        <p class="text-xs text-slate-500">محسوبة من إجمالي (تلخيص 77 درس + حفظ 77 درس)</p>
+                    </div>
+                    <div class="text-3xl font-extrabold text-purple-600" id="total-percentage">0%</div>
+                </div>
+
+                <!-- شريط التقدم الكلي -->
+                <div class="w-full h-4 bg-white/80 rounded-full overflow-hidden p-0.5 shadow-inner border border-slate-100">
+                    <div id="total-progress-bar" class="h-full rounded-full bg-gradient-to-l from-purple-500 via-pink-400 to-emerald-400 transition-all duration-500" style="width: 0%;"></div>
+                </div>
+
+                <!-- إحصائيات سريعة -->
+                <div class="grid grid-cols-3 gap-3 pt-1">
+                    <div class="glass-subtle rounded-2xl p-3 text-center">
+                        <div class="text-xs font-bold text-slate-500 mb-0.5">الدروس الملخصة</div>
+                        <div class="text-lg sm:text-xl font-extrabold text-emerald-600"><span id="stat-sum">0</span> <span class="text-xs text-slate-400">/ 77</span></div>
+                    </div>
+                    <div class="glass-subtle rounded-2xl p-3 text-center">
+                        <div class="text-xs font-bold text-slate-500 mb-0.5">الدروس المحفوظة</div>
+                        <div class="text-lg sm:text-xl font-extrabold text-pink-600"><span id="stat-mem">0</span> <span class="text-xs text-slate-400">/ 77</span></div>
+                    </div>
+                    <div class="glass-subtle rounded-2xl p-3 text-center">
+                        <div class="text-xs font-bold text-slate-500 mb-0.5">مهام الأيام</div>
+                        <div class="text-lg sm:text-xl font-extrabold text-purple-600"><span id="stat-tasks">0</span> <span class="text-xs text-slate-400">/ 21</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقة الأوسمة والشارات -->
+            <div class="glass-card rounded-3xl p-5 flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-lg font-extrabold text-slate-800">أوسمة الإنجاز 🏅</h2>
+                    <span id="badges-count" class="text-xs font-bold bg-amber-100 text-amber-700 px-2.5 py-0.5 rounded-full">0 / 4</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5" id="badges-container">
+                    <!-- تُولّد عبر JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم تحديد المقاييس الـ 3 الملخصة مسبقاً -->
+        <section class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-lg font-extrabold text-slate-800 flex items-center gap-2">
+                        <span>📌</span> تحديد وضعكِ الحالي (المقاييس الـ 3 الملخصة مسبقاً)
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                        اضغطي على المقاييس التي أنهيتِ تلخيصها مسبقاً ليتم تعليم دروسها الـ 11 تلقائياً كـ <strong>ملخصة</strong>، وتحديث الخطة للتركيز على الـ 4 المتبقية.
+                    </p>
+                </div>
+                <button onclick="openResetModal()" class="self-start sm:self-center px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold transition flex items-center gap-1.5">
+                    <span>🗑️</span> إعادة تعيين الخطة
+                </button>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5" id="presummarized-toggles">
+                <!-- أزرار المقاييس الـ 7 تُولّد عبر JS -->
+            </div>
+        </section>
+
+        <!-- خطة الأيام الـ 7 (تبويبات تفاعلية) -->
+        <section class="glass-card rounded-3xl p-5 sm:p-6 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <h2 class="text-xl font-extrabold text-slate-800 flex items-center gap-2">
+                    <span>📅</span> جدول الأيام الـ 7 المتبقية
+                </h2>
+                <span class="text-xs font-bold text-purple-700 bg-purple-100/80 px-3 py-1 rounded-full self-start sm:self-auto">
+                    معدل الإنجاز: 11 درس تلخيص/يوم + حفظ متوازن
+                </span>
+            </div>
+
+            <!-- شريط التبويبات -->
+            <div class="flex overflow-x-auto gap-2 pb-2" id="days-tabs">
+                <!-- تبويبات اليوم 1 إلى 7 تُولّد عبر JS -->
+            </div>
+
+            <!-- محتوى اليوم المحدد -->
+            <div id="day-content" class="fade-in space-y-4">
+                <!-- يُولّد عبر JS -->
+            </div>
+        </section>
+
+        <!-- متتبع الدروس التفصيلي للمقاييس الـ 7 -->
+        <section class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
+                <div>
+                    <h2 class="text-xl font-extrabold text-slate-800 flex items-center gap-2">
+                        <span>📚</span> متتبع المقاييس الـ 7 التفصيلي (77 درساً)
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-600">لكل مقياس 11 درساً في المتوسط. ضعي علامة ✅ عند <strong>التلخيص</strong> وعلامة 💖 عند <strong>الحفظ</strong>.</p>
+                </div>
+                <div class="flex items-center gap-3 text-xs font-bold">
+                    <span class="flex items-center gap-1.5 text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
+                        <span class="w-3 h-3 rounded-sm bg-emerald-500 inline-block"></span> تلخيص
+                    </span>
+                    <span class="flex items-center gap-1.5 text-pink-700 bg-pink-50 px-2.5 py-1 rounded-lg border border-pink-200">
+                        <span class="w-3 h-3 rounded-sm bg-pink-500 inline-block"></span> حفظ
+                    </span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5" id="subjects-grid">
+                <!-- بطاقات المقاييس تُولّد عبر JS -->
+            </div>
+        </section>
+
+        <!-- تذييل الصفحة -->
+        <footer class="text-center text-xs text-slate-500 pt-4 pb-6">
+            صُمم بحب وهدوء لمساعدتكِ على التفوق في امتحانات الدراسات اللغوية 🌸 | يتم حفظ تقدمكِ تلقائياً على جهازكِ.
+        </footer>
+    </div>
+
+    <!-- نافذة تأكيد إعادة التعيين (بديل أنيق لـ confirm) -->
+    <div id="reset-modal" class="fixed inset-0 z-50 bg-slate-900/30 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="glass-card rounded-3xl p-6 max-w-sm w-full text-center space-y-4 shadow-xl border border-white">
+            <div class="text-4xl">⚠️</div>
+            <h3 class="text-lg font-extrabold text-slate-800">هل أنتِ متأكدة من إعادة التعيين؟</h3>
+            <p class="text-xs sm:text-sm text-slate-600">سيتم مسح جميع علامات الإنجاز والمهام المحفوظة والعودة للحالة الافتراضية.</p>
+            <div class="flex gap-3 pt-2">
+                <button onclick="confirmReset()" class="flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm transition">نعم، أعيدي الضبط</button>
+                <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm border border-slate-200 transition">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- إشعار عائم (Toast) -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 glass-card px-5 py-3 rounded-2xl shadow-lg border border-purple-200 text-sm font-bold text-slate-800 hidden items-center gap-2 transition-all duration-300">
+        <span id="toast-icon">🎉</span>
+        <span id="toast-msg">أحسنتِ! استمري بهذا التألق</span>
+    </div>
+
+    <script>
+        // ========================
+        // البيانات الأساسية للمقاييس
+        // ========================
+        const SUBJECTS = [
+            { id: 's1', name: 'نظرية الأدب', color: 'from-purple-500 to-indigo-400', badgeBg: 'bg-purple-100 text-purple-700', defaultSummarized: true },
+            { id: 's2', name: 'نص أدبي', color: 'from-pink-500 to-rose-400', badgeBg: 'bg-pink-100 text-pink-700', defaultSummarized: true },
+            { id: 's3', name: 'علم الصرف', color: 'from-emerald-500 to-teal-400', badgeBg: 'bg-emerald-100 text-emerald-700', defaultSummarized: true },
+            { id: 's4', name: 'نقد أدبي', color: 'from-amber-500 to-orange-400', badgeBg: 'bg-amber-100 text-amber-700', defaultSummarized: false },
+            { id: 's5', name: 'أدب مقارن', color: 'from-sky-500 to-cyan-400', badgeBg: 'bg-sky-100 text-sky-700', defaultSummarized: false },
+            { id: 's6', name: 'مدارس لسانية', color: 'from-violet-500 to-purple-400', badgeBg: 'bg-violet-100 text-violet-700', defaultSummarized: false },
+            { id: 's7', name: 'لسانيات عامة', color: 'from-rose-500 to-pink-400', badgeBg: 'bg-rose-100 text-rose-700', defaultSummarized: false }
+        ];
+
+        const LESSONS_PER_SUBJECT = 11;
+        const STORAGE_KEY = 'arabic_linguistics_study_plan_v1';
+
+        // ========================
+        // إدارة الحالة (State)
+        // ========================
+        let state = {
+            activeDay: 1,
+            preSummarized: ['s1', 's2', 's3'], // افتراضياً 3 مقاييس ملخصة
+            lessons: {}, // { 's1': { sum: [bool x 11], mem: [bool x 11] } }
+            dailyTasks: {}, // { 'd1_morning': bool, ... }
+            unlockedBadges: []
+        };
+
+        function initDefaultState() {
+            state.activeDay = 1;
+            state.preSummarized = SUBJECTS.filter(s => s.defaultSummarized).map(s => s.id);
+            state.lessons = {};
+            SUBJECTS.forEach(s => {
+                const isPre = state.preSummarized.includes(s.id);
+                state.lessons[s.id] = {
+                    sum: Array(LESSONS_PER_SUBJECT).fill(isPre),
+                    mem: Array(LESSONS_PER_SUBJECT).fill(false)
+                };
+            });
+            state.dailyTasks = {};
+            state.unlockedBadges = [];
+        }
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    state = { ...state, ...parsed };
+                    // التأكد من وجود كل المقاييس
+                    SUBJECTS.forEach(s => {
+                        if (!state.lessons[s.id]) {
+                            state.lessons[s.id] = {
+                                sum: Array(LESSONS_PER_SUBJECT).fill(false),
+                                mem: Array(LESSONS_PER_SUBJECT).fill(false)
+                            };
+                        }
+                    });
+                } else {
+                    initDefaultState();
+                }
+            } catch (e) {
+                initDefaultState();
+            }
+        }
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }
+
+        // دالة مساعدة لجلب أسماء المقاييس الملخصة وغير الملخصة ديناميكياً
+        function getPlanGroups() {
+            const pre = SUBJECTS.filter(s => state.preSummarized.includes(s.id));
+            const rem = SUBJECTS.filter(s => !state.preSummarized.includes(s.id));
+            return {
+                p1: pre[0]?.name || 'المقياس الأول (ملخص)',
+                p2: pre[1]?.name || 'المقياس الثاني (ملخص)',
+                p3: pre[2]?.name || 'المقياس الثالث (ملخص)',
+                r1: rem[0]?.name || 'المقياس المتبقي 1',
+                r2: rem[1]?.name || 'المقياس المتبقي 2',
+                r3: rem[2]?.name || 'المقياس المتبقي 3',
+                r4: rem[3]?.name || 'المقياس المتبقي 4',
+            };
+        }
+
+        // ========================
+        // توليد خطة الأيام الـ 7
+        // ========================
+        function getDaysPlan() {
+            const g = getPlanGroups();
+            return [
+                {
+                    day: 1,
+                    title: 'اليوم الأول',
+                    subtitle: 'الانطلاقة القوية',
+                    focus: `تلخيص (${g.r1}) + حفظ نصف (${g.p1})`,
+                    sessions: [
+                        { id: 'd1_morning', period: 'الفترة الصباحية', time: '08:30 - 12:30', icon: '🌅', task: `تلخيص أول 6 دروس من مقياس «${g.r1}» بخط واضح وبطاقات مفاهيم (مع راحة 10 دقائق كل ساعة).` },
+                        { id: 'd1_afternoon', period: 'فترة ما بعد الظهر', time: '14:00 - 17:30', icon: '☀️', task: `إنهاء تلخيص الدروس الـ 5 المتبقية من مقياس «${g.r1}» لإغلاق أول مقياس متبقٍ تماماً!` },
+                        { id: 'd1_evening', period: 'الفترة المسائية', time: '19:30 - 22:00', icon: '🌙', task: `حفظ أول 6 دروس من مقياس «${g.p1}» (ملخص مسبقاً) بأسلوب الاسترجاع النشط.` }
+                    ]
+                },
+                {
+                    day: 2,
+                    title: 'اليوم الثاني',
+                    subtitle: 'بناء الزخم',
+                    focus: `تلخيص (${g.r2}) + إنهاء حفظ (${g.p1})`,
+                    sessions: [
+                        { id: 'd2_morning', period: 'الفترة الصباحية', time: '08:30 - 12:30', icon: '🌅', task: `تلخيص الدروس 1 إلى 6 من مقياس «${g.r2}» مع التركيز على التعريفات والأعلام.` },
+                        { id: 'd2_afternoon', period: 'فترة ما بعد الظهر', time: '14:00 - 17:30', icon: '☀️', task: `إنهاء تلخيص الدروس 7 إلى 11 من مقياس «${g.r2}» وتنظيم المخططات الذهنية.` },
+                        { id: 'd2_evening', period: 'الفترة المسائية', time: '19:30 - 22:00', icon: '🌙', task: `حفظ الدروس 7 إلى 11 من مقياس «${g.p1}» لتكتمل أول مادة حفظاً بنسبة 100%!` }
+                    ]
+                },
+                {
+                    day: 3,
+                    title: 'اليوم الثالث',
+                    subtitle: 'منتصف مرحلة التلخيص',
+                    focus: `تلخيص (${g.r3}) + حفظ نصف (${g.p2})`,
+                    sessions: [
+                        { id: 'd3_morning', period: 'الفترة الصباحية', time: '08:30 - 12:30', icon: '🌅', task: `تلخيص الدروس 1 إلى 6 من مقياس «${g.r3}» وربط الأفكار الرئيسية ببعضها.` },
+                        { id: 'd3_afternoon', period: 'فترة ما بعد الظهر', time: '14:00 - 17:30', icon: '☀️', task: `إنهاء تلخيص الدروس 7 إلى 11 من مقياس «${g.r3}» ومراجعة سريعة لعناوينه.` },
+                        { id: 'd3_evening', period: 'الفترة المسائية', time: '19:30 - 22:00', icon: '🌙', task: `حفظ أول 6 دروس من مقياس «${g.p2}» (ملخص مسبقاً) بصوت مسموع.` }
+                    ]
+                },
+                {
+                    day: 4,
+                    title: 'اليوم الرابع',
+                    subtitle: 'إغلاق ملف التلخيص نهائياً!',
+                    focus: `تلخيص (${g.r4}) + إنهاء حفظ (${g.p2})`,
+                    sessions: [
+                        { id: 'd4_morning', period: 'الفترة الصباحية', time: '08:30 - 12:30', icon: '🌅', task: `تلخيص الدروس 1 إلى 6 من آخر مقياس متبقٍ «${g.r4}».` },
+                        { id: 'd4_afternoon', period: 'فترة ما بعد الظهر', time: '14:00 - 17:30', icon: '☀️', task: `إنهاء تلخيص الدروس 7 إلى 11 من «${g.r4}». مبارك! كل المقاييس الـ 7 ملخصة الآن 🎉` },
+                        { id: 'd4_evening', period: 'الفترة المسائية', time: '19:30 - 22:00', icon: '🌙', task: `حفظ الدروس 7 إلى 11 من مقياس «${g.p2}» مع مراجعة خاطفة لـ «${g.p1}».` }
+                    ]
+                },
+                {
+                    day: 5,
+                    title: 'اليوم الخامس',
+                    subtitle: 'مرحلة الحفظ المكثف (1)',
+                    focus: `حفظ (${g.p3}) + (${g.r1})`,
+                    sessions: [
+                        { id: 'd5_morning', period: 'الفترة الصباحية', time: '08:30 - 12:30', icon: '🌅', task: `حفظ مقياس «${g.p3}» كاملاً (11 درساً) مقسّماً إلى مجموعتين مع استراحة 20 دقيقة.` },
+                        { id: 'd5_afternoon', period: 'فترة ما بعد الظهر', time: '14:00 - 17:30', icon: '☀️', task: `حفظ أول 6 دروس من مقياس «${g.r1}» (تم تلخيصه في اليوم الأول).` },
+                        { id: 'd5_evening', period: 'الفترة المسائية', time: '19:30 - 22:00', icon: '🌙', task: `إنهاء حفظ الدروس 7 إلى 11 من مقياس «${g.r1}» واختبار نفسكِ شفوياً.` }
+                    ]
+                },
+                {
+                    day: 6,
+                    title: 'اليوم السادس',
+                    subtitle: 'مرحلة الحفظ المكثف (2)',
+                    focus: `حفظ (${g.r2}) + (${g.r3}) + (${g.r4})`,
+                    sessions: [
+                        { id: 'd6_morning', period: 'الفترة الصباحية', time: '08:30 - 12:30', icon: '🌅', task: `حفظ مقياس «${g.r2}» كاملاً (11 درساً) مع التركيز على المصطلحات الأساسية.` },
+                        { id: 'd6_afternoon', period: 'فترة ما بعد الظهر', time: '14:00 - 17:30', icon: '☀️', task: `حفظ مقياس «${g.r3}» كاملاً (11 درساً) بأسلوب كتابة رؤوس الأقلام من الذاكرة.` },
+                        { id: 'd6_evening', period: 'الفترة المسائية', time: '19:30 - 22:00', icon: '🌙', task: `حفظ أول 6-7 دروس من مقياس «${g.r4}» وترك الباقي لصباح الغد.` }
+                    ]
+                },
+                {
+                    day: 7,
+                    title: 'اليوم السابع',
+                    subtitle: 'ليلة الامتحان — التثبيت والهدوء',
+                    focus: `إكمال (${g.r4}) + مراجعة شاملة + حل مواضيع`,
+                    sessions: [
+                        { id: 'd7_morning', period: 'الفترة الصباحية', time: '09:00 - 12:00', icon: '🌅', task: `إنهاء حفظ الدروس المتبقية من «${g.r4}» وإتمام 77/77 درساً حفظاً بإذن الله!` },
+                        { id: 'd7_afternoon', period: 'فترة ما بعد الظهر', time: '14:00 - 17:30', icon: '☀️', task: `مراجعة سريعة للملخصات في المقاييس الـ 7 + حل مواضيع وأسئلة امتحانات سابقة.` },
+                        { id: 'd7_evening', period: 'الفترة المسائية', time: '19:00 - 21:00', icon: '🌙', task: `تصفية الذهن، مراجعة خفيفة للتعريفات الصعبة فقط، تحضير أدوات الامتحان والنوم باكراً 💤.` }
+                    ]
+                }
+            ];
+        }
+
+        // ========================
+        // الرسم والتحديث (Rendering)
+        // ========================
+        function renderAll() {
+            renderPreSummarizedToggles();
+            renderDaysTabs();
+            renderDayContent(state.activeDay);
+            renderSubjectsGrid();
+            updateStatsAndBadges();
+        }
+
+        function renderPreSummarizedToggles() {
+            const container = document.getElementById('presummarized-toggles');
+            container.innerHTML = SUBJECTS.map(s => {
+                const isSelected = state.preSummarized.includes(s.id);
+                return `
+                    <button onclick="togglePreSummarized('${s.id}')"
+                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 border ${
+                            isSelected
+                            ? 'bg-emerald-500 text-white border-emerald-500 shadow-sm'
+                            : 'bg-white/80 text-slate-600 border-slate-200 hover:bg-white'
+                        }">
+                        <span>${isSelected ? '✓' : '+'}</span>
+                        <span>${s.name}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function togglePreSummarized(subjectId) {
+            const idx = state.preSummarized.indexOf(subjectId);
+            if (idx > -1) {
+                state.preSummarized.splice(idx, 1);
+                state.lessons[subjectId].sum = Array(LESSONS_PER_SUBJECT).fill(false);
+                showToast('تم تحديث الحالة: المقياس الآن ضمن قائمة التلخيص', '📝');
+            } else {
+                state.preSummarized.push(subjectId);
+                state.lessons[subjectId].sum = Array(LESSONS_PER_SUBJECT).fill(true);
+                showToast('رائع! تم تعليم دروس المقياس كـ ملخصة مسبقاً', '✅');
+            }
+            saveState();
+            renderAll();
+        }
+
+        function renderDaysTabs() {
+            const tabs = document.getElementById('days-tabs');
+            const days = getDaysPlan();
+            tabs.innerHTML = days.map(d => {
+                const isActive = d.day === state.activeDay;
+                const completedCount = d.sessions.filter(sess => state.dailyTasks[sess.id]).length;
+                const isDone = completedCount === d.sessions.length;
+                return `
+                    <button onclick="selectDay(${d.day})"
+                        class="shrink-0 px-4 py-2.5 rounded-2xl text-right transition border flex flex-col min-w-[115px] ${
+                            isActive
+                            ? 'bg-gradient-to-l from-purple-600 to-pink-500 text-white border-transparent shadow-md'
+                            : 'glass-subtle text-slate-700 border-white/80 hover:bg-white/80'
+                        }">
+                        <div class="flex items-center justify-between w-full gap-1">
+                            <span class="font-extrabold text-sm">${d.title}</span>
+                            <span class="text-[11px] ${isActive ? 'text-white/90' : 'text-slate-500'}">${isDone ? '✨' : `${completedCount}/3`}</span>
+                        </div>
+                        <span class="text-[10px] truncate w-full ${isActive ? 'text-purple-100' : 'text-slate-500'}">${d.subtitle}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectDay(dayNum) {
+            state.activeDay = dayNum;
+            saveState();
+            renderDaysTabs();
+            renderDayContent(dayNum);
+        }
+
+        function renderDayContent(dayNum) {
+            const container = document.getElementById('day-content');
+            const dayData = getDaysPlan().find(d => d.day === dayNum);
+            if (!dayData) return;
+
+            container.innerHTML = `
+                <div class="glass-subtle rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border border-purple-100">
+                    <div>
+                        <h3 class="font-extrabold text-slate-800 text-base sm:text-lg">${dayData.title}: ${dayData.subtitle}</h3>
+                        <p class="text-xs sm:text-sm text-purple-700 font-bold mt-0.5">🎯 التركيز: ${dayData.focus}</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    ${dayData.sessions.map(sess => {
+                        const checked = !!state.dailyTasks[sess.id];
+                        return `
+                            <label class="cursor-pointer glass-subtle rounded-2xl p-4 flex flex-col justify-between gap-3 border transition hover:bg-white/75 ${checked ? 'border-purple-300 bg-purple-50/40' : 'border-white'}">
+                                <div class="space-y-2">
+                                    <div class="flex items-center justify-between">
+                                        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-slate-700 bg-white/80 px-2.5 py-1 rounded-lg">
+                                            <span>${sess.icon}</span> ${sess.period}
+                                        </span>
+                                        <input type="checkbox" class="custom-checkbox" ${checked ? 'checked' : ''} onchange="toggleDailyTask('${sess.id}', ${dayNum})">
+                                    </div>
+                                    <div class="text-[11px] font-bold text-slate-500">🕒 ${sess.time}</div>
+                                    <p class="text-sm text-slate-700 leading-relaxed ${checked ? 'line-through opacity-60' : 'font-medium'}">
+                                        ${sess.task}
+                                    </p>
+                                </div>
+                                <div class="text-[11px] font-bold ${checked ? 'text-purple-600' : 'text-slate-400'}">
+                                    ${checked ? '✅ تم الإنجاز بنجاح!' : 'اضغطي لتحديد الإنجاز'}
+                                </div>
+                            </label>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function toggleDailyTask(taskId, dayNum) {
+            state.dailyTasks[taskId] = !state.dailyTasks[taskId];
+            saveState();
+            renderDaysTabs();
+            renderDayContent(dayNum);
+            updateStatsAndBadges();
+
+            // احتفال إذا اكتمل اليوم بالكامل
+            const dayData = getDaysPlan().find(d => d.day === dayNum);
+            const allDone = dayData.sessions.every(s => state.dailyTasks[s.id]);
+            if (allDone && state.dailyTasks[taskId]) {
+                triggerConfetti();
+                showToast(`مذهلة! أنجزتِ جميع جلسات ${dayData.title} بالكامل!`, '🎉');
+            }
+        }
+
+        function renderSubjectsGrid() {
+            const grid = document.getElementById('subjects-grid');
+            grid.innerHTML = SUBJECTS.map(s => {
+                const sumArr = state.lessons[s.id].sum;
+                const memArr = state.lessons[s.id].mem;
+                const sumCount = sumArr.filter(Boolean).length;
+                const memCount = memArr.filter(Boolean).length;
+                const totalPct = Math.round(((sumCount + memCount) / (LESSONS_PER_SUBJECT * 2)) * 100);
+
+                return `
+                    <div class="glass-card rounded-3xl p-5 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-extrabold text-slate-800 text-lg">${s.name}</h3>
+                                <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${s.badgeBg}">${totalPct}%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-white/80 rounded-full overflow-hidden shadow-inner">
+                                <div class="h-full rounded-full bg-gradient-to-l ${s.color} transition-all duration-300" style="width: ${totalPct}%"></div>
+                            </div>
+                            <div class="flex items-center justify-between text-[11px] font-bold text-slate-500">
+                                <span>تلخيص: <strong class="text-emerald-600">${sumCount}/11</strong></span>
+                                <span>حفظ: <strong class="text-pink-600">${memCount}/11</strong></span>
+                            </div>
+                        </div>
+
+                        <!-- قائمة الدروس الـ 11 -->
+                        <div class="max-h-56 overflow-y-auto pr-1 space-y-1.5">
+                            ${Array.from({ length: LESSONS_PER_SUBJECT }).map((_, i) => `
+                                <div class="flex items-center justify-between glass-subtle rounded-xl px-3 py-1.5 text-xs hover:bg-white/75 transition">
+                                    <span class="font-bold text-slate-700">الدرس ${i + 1}</span>
+                                    <div class="flex items-center gap-3">
+                                        <label class="flex items-center gap-1 cursor-pointer text-[11px] text-emerald-700 font-bold" title="تلخيص">
+                                            <input type="checkbox" class="custom-checkbox sum-check !w-4 !h-4" ${sumArr[i] ? 'checked' : ''} onchange="toggleLesson('${s.id}', 'sum', ${i})">
+                                            <span>ل</span>
+                                        </label>
+                                        <label class="flex items-center gap-1 cursor-pointer text-[11px] text-pink-700 font-bold" title="حفظ">
+                                            <input type="checkbox" class="custom-checkbox mem-check !w-4 !h-4" ${memArr[i] ? 'checked' : ''} onchange="toggleLesson('${s.id}', 'mem', ${i})">
+                                            <span>ح</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleLesson(subjectId, type, lessonIdx) {
+            state.lessons[subjectId][type][lessonIdx] = !state.lessons[subjectId][type][lessonIdx];
+            saveState();
+            renderSubjectsGrid();
+            updateStatsAndBadges();
+
+            // التحقق من إكمال مقياس كامل حفظاً
+            const memCount = state.lessons[subjectId].mem.filter(Boolean).length;
+            const sumCount = state.lessons[subjectId].sum.filter(Boolean).length;
+            if (state.lessons[subjectId][type][lessonIdx] && memCount === LESSONS_PER_SUBJECT && type === 'mem') {
+                const subName = SUBJECTS.find(s => s.id === subjectId)?.name;
+                triggerConfetti();
+                showToast(`إنجاز أسطوري! أنهيتِ حفظ مقياس «${subName}» بالكامل!`, '👑');
+            } else if (state.lessons[subjectId][type][lessonIdx] && sumCount === LESSONS_PER_SUBJECT && type === 'sum') {
+                const subName = SUBJECTS.find(s => s.id === subjectId)?.name;
+                showToast(`أحسنتِ! أنهيتِ تلخيص مقياس «${subName}» بالكامل!`, '✨');
+            }
+        }
+
+        // ========================
+        // الإحصائيات والأوسمة
+        // ========================
+        function updateStatsAndBadges() {
+            let totalSum = 0;
+            let totalMem = 0;
+            let fullyCompletedSubjects = 0;
+
+            SUBJECTS.forEach(s => {
+                const sc = state.lessons[s.id].sum.filter(Boolean).length;
+                const mc = state.lessons[s.id].mem.filter(Boolean).length;
+                totalSum += sc;
+                totalMem += mc;
+                if (sc === LESSONS_PER_SUBJECT && mc === LESSONS_PER_SUBJECT) {
+                    fullyCompletedSubjects++;
+                }
+            });
+
+            const totalTasks = Object.values(state.dailyTasks).filter(Boolean).length;
+            const totalPct = Math.round(((totalSum + totalMem) / (77 * 2)) * 100);
+
+            document.getElementById('stat-sum').textContent = totalSum;
+            document.getElementById('stat-mem').textContent = totalMem;
+            document.getElementById('stat-tasks').textContent = totalTasks;
+            document.getElementById('total-percentage').textContent = `${totalPct}%`;
+            document.getElementById('total-progress-bar').style.width = `${totalPct}%`;
+
+            // تعريف الأوسمة
+            const badges = [
+                { id: 'b1', icon: '🌱', title: 'انطلاقة واثقة', desc: 'إنجاز أول 25%', unlocked: totalPct >= 25 },
+                { id: 'b2', icon: '📝', title: 'ملكة التلخيص', desc: 'تلخيص 77 درساً', unlocked: totalSum >= 77 },
+                { id: 'b3', icon: '🔥', title: 'نصف الطريق', desc: 'إنجاز أول مقياس كامل', unlocked: fullyCompletedSubjects >= 1 },
+                { id: 'b4', icon: '👑', title: 'متفوقة الدفعة', desc: 'إنجاز 100% للخطة', unlocked: totalPct >= 100 }
+            ];
+
+            const unlockedCount = badges.filter(b => b.unlocked).length;
+            document.getElementById('badges-count').textContent = `${unlockedCount} / ${badges.length}`;
+
+            const badgesContainer = document.getElementById('badges-container');
+            badgesContainer.innerHTML = badges.map(b => `
+                <div class="rounded-2xl p-2.5 text-center border transition ${
+                    b.unlocked
+                    ? 'bg-gradient-to-b from-amber-50 to-white border-amber-200 shadow-sm'
+                    : 'bg-white/40 border-slate-100 opacity-50 grayscale'
+                }">
+                    <div class="text-2xl mb-0.5">${b.icon}</div>
+                    <div class="text-[11px] font-extrabold text-slate-800">${b.title}</div>
+                    <div class="text-[10px] text-slate-500">${b.desc}</div>
+                </div>
+            `).join('');
+        }
+
+        // ========================
+        // مؤقت بومودورو
+        // ========================
+        let timerInterval = null;
+        let timerModeMinutes = 25;
+        let timeLeft = 25 * 60;
+        let isRunning = false;
+
+        function setTimerMode(mins) {
+            pauseTimer();
+            timerModeMinutes = mins;
+            timeLeft = mins * 60;
+            updateTimerDisplay();
+            document.getElementById('btn-25').className = mins === 25
+                ? 'px-2 py-0.5 text-[11px] font-bold rounded-md bg-purple-600 text-white transition'
+                : 'px-2 py-0.5 text-[11px] font-bold rounded-md bg-white/80 text-slate-600 hover:bg-purple-100 transition';
+            document.getElementById('btn-50').className = mins === 50
+                ? 'px-2 py-0.5 text-[11px] font-bold rounded-md bg-purple-600 text-white transition'
+                : 'px-2 py-0.5 text-[11px] font-bold rounded-md bg-white/80 text-slate-600 hover:bg-purple-100 transition';
+            document.getElementById('timer-status').textContent = `وضع ${mins}/${mins === 25 ? 5 : 10} دقائق جاهز 🌸`;
+        }
+
+        function updateTimerDisplay() {
+            const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+            const s = (timeLeft % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').textContent = `${m}:${s}`;
+        }
+
+        function toggleTimer() {
+            if (isRunning) {
+                pauseTimer();
+            } else {
+                startTimer();
+            }
+        }
+
+        function startTimer() {
+            isRunning = true;
+            document.getElementById('timer-toggle-btn').textContent = 'إيقاف مؤقت';
+            document.getElementById('timer-status').textContent = 'ركّزي الآن... أنتِ تقومين بعمل رائع ✨';
+            timerInterval = setInterval(() => {
+                if (timeLeft > 0) {
+                    timeLeft--;
+                    updateTimerDisplay();
+                } else {
+                    pauseTimer();
+                    triggerConfetti();
+                    showToast('انتهت جلسة التركيز! خذي استراحة قصيرة ☕', '⏰');
+                    document.getElementById('timer-status').textContent = 'انتهت الجلسة! وقت الاستراحة ☕';
+                    timeLeft = timerModeMinutes * 60;
+                    updateTimerDisplay();
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            isRunning = false;
+            clearInterval(timerInterval);
+            document.getElementById('timer-toggle-btn').textContent = 'ابدأ الجلسة';
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            timeLeft = timerModeMinutes * 60;
+            updateTimerDisplay();
+            document.getElementById('timer-status').textContent = 'تمت إعادة الضبط — جاهزة من جديد 🌸';
+        }
+
+        // ========================
+        // التأثيرات والإشعارات
+        // ========================
+        function triggerConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 80,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#a855f7', '#ec4899', '#10b981', '#fbbf24', '#38bdf8']
+                });
+            }
+        }
+
+        let toastTimeout;
+        function showToast(msg, icon = '🎉') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            document.getElementById('toast-icon').textContent = icon;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        function openResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmReset() {
+            localStorage.removeItem(STORAGE_KEY);
+            initDefaultState();
+            saveState();
+            renderAll();
+            closeResetModal();
+            showToast('تمت إعادة تعيين الخطة بنجاح!', '🔄');
+        }
+
+        // ========================
+        // بدء التطبيق
+        // ========================
+        window.onload = function() {
+            loadState();
+            renderAll();
+        };
+    </script>
+</body>
+</html>
